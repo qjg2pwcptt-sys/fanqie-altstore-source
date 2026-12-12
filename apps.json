@@ -1,0 +1,34 @@
+{
+  "name": "番茄小说下载器 · 第三方源",
+  "identifier": "com.pofl.fanqienoveldownloader.altstore",
+  "subtitle": "番茄小说下载器的第三方订阅源",
+  "description": "为 POf-L/Fanqie-novel-Downloader 生成的 AltStore/LiveContainer 订阅源，安装包直接指向作者的 GitHub Releases，不做任何修改或重打包。",
+  "iconURL": "https://raw.githubusercontent.com/POf-L/Fanqie-novel-Downloader/main/docs/images/logo.png",
+  "headerURL": "https://raw.githubusercontent.com/POf-L/Fanqie-novel-Downloader/main/docs/images/logo.png",
+  "tintColor": "#E53935",
+  "featuredApps": ["com.pofl.fanqienoveldownloader"],
+  "apps": [
+    {
+      "name": "番茄小说下载器",
+      "bundleIdentifier": "com.pofl.fanqienoveldownloader",
+      "developerName": "POf-L",
+      "subtitle": "番茄小说搜索、下载与离线阅读",
+      "localizedDescription": "搜索番茄小说，在线阅读，或导出为 TXT / EPUB 离线看；也支持漫画、短剧和听书。\n\n本订阅源仅收录作者 GitHub Releases 中的原始 iOS 安装包（未签名），不修改、不重打包。安装前请自行核对 SHA256 校验值。",
+      "iconURL": "https://raw.githubusercontent.com/POf-L/Fanqie-novel-Downloader/main/docs/images/logo.png",
+      "tintColor": "#E53935",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2026.12.12",
+          "date": "2026-12-12T04:01:48Z",
+          "downloadURL": "https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.12-346-r909/FanqieNovelDownloader-2026.12.12-346-Fanqie.Novel.Downloader.ipa",
+          "size": 8596071,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {"entitlements": [], "privacy": {}}
+    }
+  ],
+  "news": []
+}
