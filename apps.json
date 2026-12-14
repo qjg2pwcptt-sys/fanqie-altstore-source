@@ -22,6 +22,13 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "2026.12.14.1115",
+          "date": "2026-12-14T11:32:13Z",
+          "downloadURL": "https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.14-1115-r921/FanqieNovelDownloader-2026.12.14-1115-Fanqie.Novel.Downloader.ipa",
+          "size": 8619516,
+          "minOSVersion": "14.0"
+        },
+        {
           "version": "2026.12.13.807",
           "date": "2026-12-13T08:23:35Z",
           "downloadURL": "https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.13-807-r919/FanqieNovelDownloader-2026.12.13-807-Fanqie.Novel.Downloader.ipa",
