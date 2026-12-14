@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""抓取 GitHub Releases 最新版，重写 AltStore/LiveContainer 源 apps.json。"""
+"""抓取 GitHub Releases 最新版，重写 AltStore/LiveContainer 源 apps.json。
+
+版本号规则：CFBundleShortVersionString + 构建号，例如 2026.12.13.807。
+作者经常一天内多次发版但软件版本号不变（只有构建号从 351 变到 807），
+只按版本号去重会把同一天的新构建漏掉，所以这里用「版本号+构建号」判定。
+"""
 
 import json
 import os
@@ -20,7 +25,7 @@ def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "altstore-source-bot"})
     if TOKEN:
         req.add_header("Authorization", f"Bearer {TOKEN}")
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with urllib.request.urlopen(req, timeout=180) as r:
         return r.read()
 
 
@@ -44,8 +49,21 @@ def read_bundle_info(blob):
     return {
         "bundle_id": info.get("CFBundleIdentifier"),
         "short_version": info.get("CFBundleShortVersionString"),
+        "build": str(info.get("CFBundleVersion") or ""),
         "min_os": info.get("MinimumOSVersion") or "14.0",
     }
+
+
+def parse_tag(tag):
+    """unsigned-v2026.12.13-807-r919 -> ('2026.12.13', '807')"""
+    m = re.search(r"v?(\d{4}\.\d{1,2}\.\d{1,2})-(\d+)-r\d+$", tag)
+    if m:
+        return m.group(1), m.group(2)
+    return None, None
+
+
+def same_day(entry_version, short):
+    return entry_version == short or entry_version.startswith(short + ".")
 
 
 def main():
@@ -62,9 +80,16 @@ def main():
     ipa_blob = load_ipa(ipa["browser_download_url"])
     meta = read_bundle_info(ipa_blob)
 
-    version = meta["short_version"] or tag.split("-")[-1]
-    if any(v.get("version") == version for v in app["versions"]):
-        print(f"已是最新版本 {version}，无需更新")
+    tag_ver, tag_build = parse_tag(tag)
+    short = meta["short_version"] or tag_ver or tag
+    # CFBundleVersion 与短版本号相同（都是 2026.12.13），构建号只能从 tag 里取
+    build = tag_build or ""
+    version = f"{short}.{build}" if build else short
+
+    exists = any(v.get("version") == version or v.get("downloadURL") == ipa["browser_download_url"]
+                 for v in app["versions"])
+    if exists:
+        print(f"已是最新版本 {version}（{tag}），无需更新")
         return
 
     if meta["bundle_id"]:
@@ -78,15 +103,17 @@ def main():
         "minOSVersion": meta["min_os"],
     }
 
-    versions = [new_entry] + [v for v in app["versions"] if v.get("version") != version]
-    app["versions"] = versions[:MAX_VERSIONS]
+    # 同一天的同版本旧构建被新构建取代，避免源里出现两条 2026.12.13.x
+    kept = [v for v in app["versions"] if not same_day(v.get("version", ""), short)]
+    app["versions"] = ([new_entry] + kept)[:MAX_VERSIONS]
     data["apps"] = [app]
 
     with open(SOURCE_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"已更新到 {version}（{ipa['size']} 字节，iOS {meta['min_os']}+）")
+    print(f"已更新到 {version}（{tag}，{ipa['size']} 字节，iOS {meta['min_os']}+）")
 
 
 if __name__ == "__main__":
     main()
+#（注：内容由AI生成）
