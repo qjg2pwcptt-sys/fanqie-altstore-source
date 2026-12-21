@@ -35,11 +35,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- apps.json; then
+          if git diff --quiet -- apps.json apps-mirror.json; then
             echo "没有新版本，跳过提交"
           else
-            git add apps.json
+            git add apps.json apps-mirror.json
             git commit -m "chore: 更新番茄小说下载器订阅源"
             git push
           fi
-#（注：内容由AI生成）
