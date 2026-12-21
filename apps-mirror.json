@@ -1,5 +1,5 @@
 {
-  "name": "番茄小说下载器 · 第三方源（加速）",
+  "name": "番茄小说下载器 · 第三方源",
   "identifier": "com.pofl.fanqienoveldownloader.altstore",
   "subtitle": "番茄小说下载器的第三方订阅源",
   "description": "为 POf-L/Fanqie-novel-Downloader 生成的 AltStore/LiveContainer 订阅源，安装包直接指向作者的 GitHub Releases，不做任何修改或重打包。",
