@@ -17,6 +17,8 @@ from io import BytesIO
 
 TARGET_REPO = os.environ.get("TARGET_REPO", "POf-L/Fanqie-novel-Downloader")
 SOURCE_PATH = os.environ.get("SOURCE_PATH", "apps.json")
+MIRROR_PREFIX = os.environ.get("MIRROR_PREFIX", "https://gh-proxy.com/")
+MIRROR_PATH = os.environ.get("MIRROR_PATH", "apps-mirror.json")
 MAX_VERSIONS = 5
 TOKEN = os.environ.get("GITHUB_TOKEN")
 
@@ -89,6 +91,7 @@ def main():
     exists = any(v.get("version") == version or v.get("downloadURL") == ipa["browser_download_url"]
                  for v in app["versions"])
     if exists:
+        write_outputs(data)
         print(f"已是最新版本 {version}（{tag}），无需更新")
         return
 
@@ -108,12 +111,29 @@ def main():
     app["versions"] = ([new_entry] + kept)[:MAX_VERSIONS]
     data["apps"] = [app]
 
-    with open(SOURCE_PATH, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    write_outputs(data)
     print(f"已更新到 {version}（{tag}，{ipa['size']} 字节，iOS {meta['min_os']}+）")
+
+
+def write_outputs(data):
+    """同时写原始源和镜像源（镜像源的 downloadURL 加国内加速前缀）。"""
+    _dump(data, SOURCE_PATH)
+
+    if not MIRROR_PREFIX:
+        return
+    mirror = json.loads(json.dumps(data))
+    for v in mirror["apps"][0]["versions"]:
+        url = v.get("downloadURL", "")
+        if url.startswith("http") and not url.startswith(MIRROR_PREFIX):
+            v["downloadURL"] = MIRROR_PREFIX + url
+    _dump(mirror, MIRROR_PATH)
+
+
+def _dump(obj, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 
 if __name__ == "__main__":
     main()
-#（注：内容由AI生成）

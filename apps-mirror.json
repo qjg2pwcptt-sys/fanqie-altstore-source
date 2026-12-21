@@ -1,0 +1,67 @@
+{
+  "name": "番茄小说下载器 · 第三方源（加速）",
+  "identifier": "com.pofl.fanqienoveldownloader.altstore",
+  "subtitle": "番茄小说下载器的第三方订阅源",
+  "description": "为 POf-L/Fanqie-novel-Downloader 生成的 AltStore/LiveContainer 订阅源，安装包直接指向作者的 GitHub Releases，不做任何修改或重打包。",
+  "iconURL": "https://raw.githubusercontent.com/POf-L/Fanqie-novel-Downloader/main/docs/images/logo.png",
+  "headerURL": "https://raw.githubusercontent.com/POf-L/Fanqie-novel-Downloader/main/docs/images/logo.png",
+  "tintColor": "#E53935",
+  "featuredApps": [
+    "com.pofl.fanqienoveldownloader"
+  ],
+  "apps": [
+    {
+      "name": "番茄小说下载器",
+      "bundleIdentifier": "com.pofl.fanqienoveldownloader",
+      "developerName": "POf-L",
+      "subtitle": "番茄小说搜索、下载与离线阅读",
+      "localizedDescription": "搜索番茄小说，在线阅读，或导出为 TXT / EPUB 离线看；也支持漫画、短剧和听书。\n\n本订阅源仅收录作者 GitHub Releases 中的原始 iOS 安装包（未签名），不修改、不重打包。安装前请自行核对 SHA256 校验值。",
+      "iconURL": "https://raw.githubusercontent.com/POf-L/Fanqie-novel-Downloader/main/docs/images/logo.png",
+      "tintColor": "#E53935",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2026.12.21.535",
+          "date": "2026-12-21T05:57:08Z",
+          "downloadURL": "https://gh-proxy.com/https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.21-535-r945/FanqieNovelDownloader-2026.12.21-535-Fanqie.Novel.Downloader.ipa",
+          "size": 8941638,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2026.12.20.907",
+          "date": "2026-12-20T09:28:51Z",
+          "downloadURL": "https://gh-proxy.com/https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.20-907-r944/FanqieNovelDownloader-2026.12.20-907-Fanqie.Novel.Downloader.ipa",
+          "size": 8941094,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2026.12.19.1241",
+          "date": "2026-12-19T13:00:08Z",
+          "downloadURL": "https://gh-proxy.com/https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.19-1241-r941/FanqieNovelDownloader-2026.12.19-1241-Fanqie.Novel.Downloader.ipa",
+          "size": 8941294,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2026.12.18.1444",
+          "date": "2026-12-18T15:23:24Z",
+          "downloadURL": "https://gh-proxy.com/https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.18-1444-r932/FanqieNovelDownloader-2026.12.18-1444-Fanqie.Novel.Downloader.ipa",
+          "size": 8928908,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2026.12.17.1020",
+          "date": "2026-12-17T10:39:05Z",
+          "downloadURL": "https://gh-proxy.com/https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.17-1020-r930/FanqieNovelDownloader-2026.12.17-1020-Fanqie.Novel.Downloader.ipa",
+          "size": 8918956,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
