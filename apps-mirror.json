@@ -22,6 +22,13 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "2026.12.29.642",
+          "date": "2026-12-29T07:13:53Z",
+          "downloadURL": "https://gh-proxy.com/https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.29-642-r986/FanqieNovelDownloader-2026.12.29-642-Fanqie.Novel.Downloader.ipa",
+          "size": 9560600,
+          "minOSVersion": "14.0"
+        },
+        {
           "version": "2026.12.28.1303",
           "date": "2026-12-28T15:40:53Z",
           "downloadURL": "https://gh-proxy.com/https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.28-1303-r984/FanqieNovelDownloader-2026.12.28-1303-Fanqie.Novel.Downloader.ipa",
@@ -47,13 +54,6 @@
           "date": "2026-12-25T14:36:20Z",
           "downloadURL": "https://gh-proxy.com/https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.25-1407-r971/FanqieNovelDownloader-2026.12.25-1407-Fanqie.Novel.Downloader.ipa",
           "size": 9026361,
-          "minOSVersion": "14.0"
-        },
-        {
-          "version": "2026.12.24.252",
-          "date": "2026-12-24T03:52:06Z",
-          "downloadURL": "https://gh-proxy.com/https://github.com/POf-L/Fanqie-novel-Downloader/releases/download/unsigned-v2026.12.24-252-r965/FanqieNovelDownloader-2026.12.24-252-Fanqie.Novel.Downloader.ipa",
-          "size": 9021259,
           "minOSVersion": "14.0"
         }
       ],
